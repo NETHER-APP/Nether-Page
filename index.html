@@ -19,6 +19,23 @@
 @media(max-width:760px){.nav{padding:17px 20px}.nav-links{display:none}.nav-cta{padding:9px 13px}.hero{min-height:780px;align-items:flex-start}.hero-copy{width:auto;margin:0;padding:142px 24px 0}.hero h1{font-size:clamp(57px,16vw,88px);margin:21px 0}.hero-copy>p{font-size:13px;max-width:320px}.hero-art{width:110%;height:53%;right:-15%;top:42%;opacity:.92}.hero-caption{bottom:65px;right:22px;font-size:8px}.scroll-hint{bottom:34px;left:22px}.chapter{min-height:850px;padding:95px 25px 65px;align-items:start}.chapter-inner{max-width:100%}.chapter h2{font-size:clamp(44px,12vw,65px);max-width:420px}.chapter p{font-size:13px;max-width:310px}.statue-scene{width:112%;height:56%;right:-21%;top:43%;opacity:.9}.chapter-two{min-height:920px}.forge-scene{width:125%;height:59%;top:41%;right:-30%}.chapter-three{min-height:920px}.screen-scene{width:100%;height:49%;top:auto;bottom:5%;right:0}.floating-phone{width:clamp(190px,55vw,250px);max-height:100%;border-width:7px}.chapter-four{min-height:760px}.final-art{width:115%;height:58%;right:-29%;top:43%}.download{padding:78px 24px 45px}.download-wrap{grid-template-columns:1fr;gap:28px;padding-top:33px}.download h2{font-size:54px}.download-action{align-items:flex-start}.footer{padding:20px 24px;gap:15px;flex-wrap:wrap}.intro-logo{width:72px;height:72px}.intro-content p{font-size:9px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
+
+/* ALWAYS-ON MOTION LAYER — independent from external animation modules */
+.scene-character{transform-origin:50% 55%;animation:netherCharacterFloat 7s ease-in-out infinite;will-change:transform,filter}
+.hero-art .scene-character{animation-duration:8s}
+.statue-scene .scene-character{animation-duration:7.2s;animation-delay:-1.8s}
+.forge-scene .scene-character{animation-duration:8.6s;animation-delay:-3s}
+.final-art .scene-character{animation-duration:7.8s;animation-delay:-2.4s}
+@keyframes netherCharacterFloat{0%,100%{translate:0 0;rotate:-.35deg;scale:1}50%{translate:0 -16px;rotate:.35deg;scale:1.018}}
+.scene-stage{z-index:1}
+.hero-art>.scene-character,.statue-scene>.scene-character,.forge-scene>.scene-character,.final-art>.scene-character{opacity:1!important}
+.chapter-inner{opacity:0;transform:translate3d(0,42px,0);transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.chapter-inner.motion-visible{opacity:1;transform:translate3d(0,0,0)}
+.hero-copy{animation:netherHeroEnter 1.1s cubic-bezier(.2,.75,.2,1) both}
+.hero-art{animation:netherArtEnter 1.5s .15s cubic-bezier(.2,.7,.2,1) both}
+@keyframes netherHeroEnter{from{opacity:0;transform:translate3d(0,28px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes netherArtEnter{from{opacity:0;transform:translate3d(35px,20px,0) scale(.94)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.scene-character,.hero-copy,.hero-art{animation:none!important}.chapter-inner{opacity:1!important;transform:none!important;transition:none!important}}
 /* CINEMATIC SCROLL PASS */
 :root{--cinema-ease:cubic-bezier(.16,1,.3,1)}
 .hero{isolation:isolate;background:radial-gradient(ellipse at 74% 42%,#245b70 0%,#12364e 32%,#061523 76%)}
@@ -123,6 +140,51 @@
       openSite();
     }
   });
+})();
+</script>
+<script>
+(() => {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reveal = () => {
+    const items = document.querySelectorAll('.chapter-inner');
+    if (reduced || !('IntersectionObserver' in window)) {
+      items.forEach(el => el.classList.add('motion-visible'));
+      return;
+    }
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('motion-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    items.forEach(el => observer.observe(el));
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', reveal, {once:true});
+  else reveal();
+
+  if (reduced) return;
+  let queued = false;
+  const update = () => {
+    const y = window.scrollY || 0;
+    document.querySelectorAll('.scene-character').forEach((img, i) => {
+      const host = img.parentElement;
+      if (!host) return;
+      const rect = host.getBoundingClientRect();
+      if (rect.bottom < -120 || rect.top > innerHeight + 120) return;
+      const progress = (innerHeight - rect.top) / (innerHeight + rect.height);
+      const drift = (progress - .5) * (i === 0 ? 34 : 48);
+      img.style.setProperty('--scroll-drift', drift.toFixed(2) + 'px');
+      img.style.translate = '0 ' + drift.toFixed(2) + 'px';
+    });
+    queued = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!queued) { queued = true; requestAnimationFrame(update); }
+  }, {passive:true});
+  window.addEventListener('resize', update, {passive:true});
+  update();
 })();
 </script>
 <script type="module">
@@ -262,7 +324,6 @@ const built=[];
 try {
   await project.ready;
   for(let i=0;i<scenes.length;i++) built.push(await buildScene(scenes[i],i));
-  document.documentElement.classList.add('pixi-ready');
   camera.onValuesChange(v=>{
     built.forEach((s,i)=>{
       s.state.progress=clamp(v.depth,0,1);
