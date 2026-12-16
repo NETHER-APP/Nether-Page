@@ -58,6 +58,20 @@
 .download{position:relative;z-index:4}
 @media(max-width:760px){.hero-art{width:122%;height:60%;top:39%;right:-20%}.statue-scene{width:120%;right:-20%;height:59%;top:41%}.forge-scene{width:132%;right:-34%;height:60%;top:40%}.final-art{width:126%;right:-33%;height:60%;top:40%}.chapter h2{font-size:clamp(49px,13vw,70px)}.chapter:after{background:linear-gradient(180deg,#e9e7df 0%,#e9e7dfbb 42%,transparent 80%)}.chapter-two:after,.chapter-four:after{background:linear-gradient(180deg,#071b2b 0%,#071b2bcc 42%,transparent 82%)}.chapter-three:after{background:linear-gradient(180deg,#e2e9e2 0%,#e2e9e2cc 42%,transparent 82%)}}
 
+
+/* ART-DIRECTED MOTION: light, depth, drift and dimensional reveals */
+.cinema-fx{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;perspective:1000px}
+.cinema-fx .light-beam{position:absolute;width:34vw;height:140%;top:-20%;left:58%;transform:rotate(28deg);transform-origin:top center;background:linear-gradient(90deg,transparent,rgba(174,226,226,.10),transparent);filter:blur(13px);opacity:.65}
+.cinema-fx .relic-ring{position:absolute;width:min(48vw,620px);aspect-ratio:1;border:1px solid rgba(205,238,231,.2);border-radius:50%;right:8%;top:14%;box-shadow:0 0 0 28px rgba(205,238,231,.025),0 0 0 58px rgba(205,238,231,.018),inset 0 0 55px rgba(205,238,231,.04)}
+.cinema-fx .relic-ring:before,.cinema-fx .relic-ring:after{content:"";position:absolute;inset:12%;border:1px solid rgba(205,238,231,.12);border-radius:50%;transform:rotateX(62deg)}
+.cinema-fx .relic-ring:after{inset:25%;transform:rotateY(65deg)}
+.cinema-fx .dust{position:absolute;width:4px;height:4px;border-radius:50%;background:#d8f1e9;box-shadow:0 0 13px 3px rgba(175,231,225,.5);opacity:.0}
+.chapter-two .relic-ring,.chapter-four .relic-ring{border-color:#9bd7dc33;box-shadow:0 0 0 28px #9bd7dc08,0 0 0 58px #9bd7dc06,inset 0 0 65px #9bd7dc0c}
+.chapter-three .relic-ring{border-color:#375c6040}
+.chapter-inner{clip-path:inset(0 0 0 0);backface-visibility:hidden}
+.statue-scene .scene-character,.forge-scene .scene-character,.final-art .scene-character{will-change:transform;backface-visibility:hidden}
+@media(max-width:760px){.cinema-fx .relic-ring{width:78vw;right:-10%;top:43%}.cinema-fx .light-beam{width:65vw;left:35%}}
+
 </style>
 </head>
 <body class="locked">
@@ -99,11 +113,25 @@
    ];
    scenes.forEach((s,i)=>{
      const section=document.querySelector(s.section),art=section.querySelector(s.art),copy=section.querySelector('.chapter-inner');
-     const tl=gsap.timeline({scrollTrigger:{trigger:section,start:'top top',end:'+=125%',pin:true,scrub:1.35,anticipatePin:1}});
-     tl.fromTo(art,s.from,s.to,0)
-       .fromTo(copy,{x:i%2? -65:65,y:80,opacity:0,filter:'blur(8px)'},{x:0,y:-20,opacity:1,filter:'blur(0px)',ease:'power2.out'},.12)
-       .to(copy,{x:i%2?65:-65,y:-75,opacity:0,filter:'blur(5px)',ease:'power2.in'},.78)
+     const figure=art.querySelector('.scene-character');
+     const fx=document.createElement('div');fx.className='cinema-fx';
+     fx.innerHTML='<span class="light-beam"></span><span class="relic-ring"></span>'+Array.from({length:13},()=>'<i class="dust"></i>').join('');
+     section.appendChild(fx);
+     const dust=fx.querySelectorAll('.dust');
+     dust.forEach((p,n)=>{p.style.left=(8+(n*37)%86)+'%';p.style.top=(12+(n*23)%78)+'%';p.style.width=(n%4===0?5:3)+'px';p.style.height=p.style.width;});
+     const tl=gsap.timeline({scrollTrigger:{trigger:section,start:'top top',end:'+=145%',pin:true,scrub:1.55,anticipatePin:1}});
+     // The camera crosses the scene on a curved-feeling, multi-stop path; the artwork counter-rotates for dimensionality.
+     tl.fromTo(art,{x:'30vw',y:'18vh',scale:.58,rotation:i%2? -16:13,rotationY:i%2?18:-15,transformPerspective:1300},{x:'-5vw',y:'-8vh',scale:1.08,rotation:i%2?6:-5,rotationY:i%2?-5:7,ease:'none'},0)
+       .to(art,{x:'-13vw',y:'-2vh',scale:1.18,rotation:i%2?11:-10,rotationY:i%2?-12:12,ease:'none'},.62)
+       .to(art,{x:'-2vw',y:'-13vh',scale:1.12,rotation:i%2?2:-2,rotationY:0,ease:'none'},1);
+     if(figure)tl.fromTo(figure,{x:'-5%',y:'5%',rotation:i%2?5:-5},{x:'5%',y:'-3%',rotation:i%2?-4:4,ease:'none'},0);
+     tl.fromTo(copy,{x:i%2?-90:90,y:90,opacity:0,filter:'blur(12px)',clipPath:i%2?'inset(0 100% 0 0)':'inset(0 0 0 100%)'},{x:0,y:-12,opacity:1,filter:'blur(0px)',clipPath:'inset(0 0% 0 0%)',ease:'power2.out'},.10)
+       .to(copy,{x:i%2?95:-95,y:-95,opacity:0,filter:'blur(9px)',clipPath:i%2?'inset(0 0 0 100%)':'inset(0 100% 0 0)',ease:'power2.in'},.78)
+       .fromTo(fx.querySelector('.light-beam'),{x:'-20vw',rotation:18,opacity:0},{x:'24vw',rotation:38,opacity:.85,ease:'none'},0)
+       .fromTo(fx.querySelector('.relic-ring'),{scale:.45,rotation:-35,opacity:0,x:'12vw'},{scale:1.18,rotation:35,opacity:.8,x:'-8vw',ease:'none'},.05)
+       .to(dust,{y:(n)=>-90-(n%5)*32,x:(n)=>((n%2)?1:-1)*(35+(n%4)*18),opacity:(n)=>n%3===0?.9:.48,stagger:{each:.018,from:'random'},ease:'none'},.08)
        .to(section,{backgroundColor:s.bg,ease:'none'},0);
+     if(s.section==='.chapter-three')tl.to(art,{rotationY:22,rotationZ:-2,ease:'none'},.35).to(art,{rotationY:-10,rotationZ:3,ease:'none'},.78);
    });
  });
  mm.add('(max-width: 760px)',()=>{
