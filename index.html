@@ -76,7 +76,7 @@
 /* PIXI CINEMATIC STAGE */
 .scene-stage{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;contain:layout paint;isolation:isolate}
 .scene-stage canvas{display:block;width:100%;height:100%}
-.hero-art>.scene-character,.statue-scene>.scene-character,.forge-scene>.scene-character,.final-art>.scene-character{opacity:0!important}
+.pixi-ready .hero-art>.scene-character,.pixi-ready .statue-scene>.scene-character,.pixi-ready .forge-scene>.scene-character,.pixi-ready .final-art>.scene-character{opacity:0!important}
 .hero-art,.statue-scene,.forge-scene,.final-art{overflow:hidden}
 .scene-stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(3,17,29,.24),transparent 48%,rgba(4,20,31,.16));mix-blend-mode:multiply}
 @media(max-width:760px){.scene-stage:after{background:linear-gradient(180deg,rgba(3,17,29,.1),transparent 55%,rgba(3,17,29,.22))}}
@@ -160,7 +160,7 @@ const camera = sheet.object('Master Camera', {
 const scenes = [
   { el: document.querySelector('#heroArt'), image: './file_00000000d3708211b5c9645a8174cb7d.png', kind:'hero', speed: .48 },
   { el: document.querySelector('.statue-scene'), image: './file_000000006858821197a536e8c57b0d10.png', kind:'temple', speed: .62 },
-  { el: document.querySelector('.forge-scene'), image: './file_000000002f708211b5c9645a8174cb7d.png', kind:'oracle', speed: .7 },
+  { el: document.querySelector('.forge-scene'), image: './file_000000002f708211a182beaec42a0965.png', kind:'oracle', speed: .7 },
   { el: document.querySelector('.final-art'), image: './file_00000000d3708211b5c9645a8174cb7d.png', kind:'final', speed: .55 }
 ].filter(s => s.el);
 
@@ -262,6 +262,7 @@ const built=[];
 try {
   await project.ready;
   for(let i=0;i<scenes.length;i++) built.push(await buildScene(scenes[i],i));
+  document.documentElement.classList.add('pixi-ready');
   camera.onValuesChange(v=>{
     built.forEach((s,i)=>{
       s.state.progress=clamp(v.depth,0,1);
@@ -270,6 +271,7 @@ try {
   });
 } catch(err) {
   console.warn('Nether+ cinematic renderer fallback:',err);
+  document.documentElement.classList.remove('pixi-ready');
   document.querySelectorAll('.scene-character').forEach(img=>img.style.opacity='1');
 }
 
