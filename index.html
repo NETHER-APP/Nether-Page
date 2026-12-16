@@ -72,6 +72,16 @@
 .statue-scene .scene-character,.forge-scene .scene-character,.final-art .scene-character{will-change:transform;backface-visibility:hidden}
 @media(max-width:760px){.cinema-fx .relic-ring{width:78vw;right:-10%;top:43%}.cinema-fx .light-beam{width:65vw;left:35%}}
 
+
+/* PIXI CINEMATIC STAGE */
+.scene-stage{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;contain:layout paint;isolation:isolate}
+.scene-stage canvas{display:block;width:100%;height:100%}
+.hero-art>.scene-character,.statue-scene>.scene-character,.forge-scene>.scene-character,.final-art>.scene-character{opacity:0!important}
+.hero-art,.statue-scene,.forge-scene,.final-art{overflow:hidden}
+.scene-stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(3,17,29,.24),transparent 48%,rgba(4,20,31,.16));mix-blend-mode:multiply}
+@media(max-width:760px){.scene-stage:after{background:linear-gradient(180deg,rgba(3,17,29,.1),transparent 55%,rgba(3,17,29,.22))}}
+@media(prefers-reduced-motion:reduce){.scene-stage{display:none}.hero-art>.scene-character,.statue-scene>.scene-character,.forge-scene>.scene-character,.final-art>.scene-character{opacity:1!important}}
+
 </style>
 </head>
 <body class="locked">
@@ -92,58 +102,186 @@
 <section class="download" id="download"><div class="download-wrap"><div><div class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</div><h2>Enter Nether<span style="color:#668b89">+</span>.</h2><p>Siap menemukan cerita berikutnya? Unduh aplikasi Nether+ dan mulai jelajahi dunia yang berbeda.</p></div><div class="download-action"><a class="pill" href="https://github.com/NETHER-APP/Nether/releases/latest" target="_blank" rel="noopener">DOWNLOAD APK <span class="arrow">↗</span></a><small>Android · Latest release</small></div></div></section>
 </main>
 <footer class="footer"><span>© 2026 <strong>NETHER+</strong></span><span>MADE FOR THE LOVE OF STORIES</span><a href="https://github.com/NETHER-APP/Nether" target="_blank" rel="noopener">GITHUB ↗</a></footer>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script>
-(()=> {
- const intro=document.getElementById('intro'),enter=document.getElementById('enter');
- enter.addEventListener('click',()=>{intro.classList.add('open');document.body.classList.remove('locked');setTimeout(()=>intro.remove(),1500);});
- if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!window.gsap||!window.ScrollTrigger)return;
- gsap.registerPlugin(ScrollTrigger);
- const mm=gsap.matchMedia();
- mm.add('(min-width: 761px)',()=>{
-   const hero=gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:'+=115%',scrub:1.35}});
-   hero.to('.hero-copy',{x:-130,y:-45,opacity:0,scale:.88,ease:'none'},0)
-       .to('#heroArt',{x:'-12vw',y:'-7vh',scale:1.42,rotation:-8,ease:'none'},0)
-       .to('.hero-caption',{y:60,opacity:0,ease:'none'},0);
-   const scenes=[
-    {section:'.chapter-one',art:'.statue-scene',from:{x:'24vw',y:'18vh',scale:.62,rotation:13},to:{x:'-8vw',y:'-8vh',scale:1.18,rotation:-5},bg:'#d9e1dc'},
-    {section:'.chapter-two',art:'.forge-scene',from:{x:'28vw',y:'12vh',scale:.66,rotation:-11},to:{x:'-10vw',y:'-6vh',scale:1.2,rotation:5},bg:'#0a2639'},
-    {section:'.chapter-three',art:'.screen-scene',from:{x:'20vw',y:'16vh',scale:.68,rotation:15},to:{x:'-7vw',y:'-8vh',scale:1.12,rotation:-7},bg:'#dfe5df'},
-    {section:'.chapter-four',art:'.final-art',from:{x:'26vw',y:'12vh',scale:.64,rotation:-14},to:{x:'-9vw',y:'-9vh',scale:1.22,rotation:8},bg:'#0b1d2c'}
-   ];
-   scenes.forEach((s,i)=>{
-     const section=document.querySelector(s.section),art=section.querySelector(s.art),copy=section.querySelector('.chapter-inner');
-     const figure=art.querySelector('.scene-character');
-     const fx=document.createElement('div');fx.className='cinema-fx';
-     fx.innerHTML='<span class="light-beam"></span><span class="relic-ring"></span>'+Array.from({length:13},()=>'<i class="dust"></i>').join('');
-     section.appendChild(fx);
-     const dust=fx.querySelectorAll('.dust');
-     dust.forEach((p,n)=>{p.style.left=(8+(n*37)%86)+'%';p.style.top=(12+(n*23)%78)+'%';p.style.width=(n%4===0?5:3)+'px';p.style.height=p.style.width;});
-     const tl=gsap.timeline({scrollTrigger:{trigger:section,start:'top top',end:'+=145%',pin:true,scrub:1.55,anticipatePin:1}});
-     // The camera crosses the scene on a curved-feeling, multi-stop path; the artwork counter-rotates for dimensionality.
-     tl.fromTo(art,{x:'30vw',y:'18vh',scale:.58,rotation:i%2? -16:13,rotationY:i%2?18:-15,transformPerspective:1300},{x:'-5vw',y:'-8vh',scale:1.08,rotation:i%2?6:-5,rotationY:i%2?-5:7,ease:'none'},0)
-       .to(art,{x:'-13vw',y:'-2vh',scale:1.18,rotation:i%2?11:-10,rotationY:i%2?-12:12,ease:'none'},.62)
-       .to(art,{x:'-2vw',y:'-13vh',scale:1.12,rotation:i%2?2:-2,rotationY:0,ease:'none'},1);
-     if(figure)tl.fromTo(figure,{x:'-5%',y:'5%',rotation:i%2?5:-5},{x:'5%',y:'-3%',rotation:i%2?-4:4,ease:'none'},0);
-     tl.fromTo(copy,{x:i%2?-90:90,y:90,opacity:0,filter:'blur(12px)',clipPath:i%2?'inset(0 100% 0 0)':'inset(0 0 0 100%)'},{x:0,y:-12,opacity:1,filter:'blur(0px)',clipPath:'inset(0 0% 0 0%)',ease:'power2.out'},.10)
-       .to(copy,{x:i%2?95:-95,y:-95,opacity:0,filter:'blur(9px)',clipPath:i%2?'inset(0 0 0 100%)':'inset(0 100% 0 0)',ease:'power2.in'},.78)
-       .fromTo(fx.querySelector('.light-beam'),{x:'-20vw',rotation:18,opacity:0},{x:'24vw',rotation:38,opacity:.85,ease:'none'},0)
-       .fromTo(fx.querySelector('.relic-ring'),{scale:.45,rotation:-35,opacity:0,x:'12vw'},{scale:1.18,rotation:35,opacity:.8,x:'-8vw',ease:'none'},.05)
-       .to(dust,{y:(n)=>-90-(n%5)*32,x:(n)=>((n%2)?1:-1)*(35+(n%4)*18),opacity:(n)=>n%3===0?.9:.48,stagger:{each:.018,from:'random'},ease:'none'},.08)
-       .to(section,{backgroundColor:s.bg,ease:'none'},0);
-     if(s.section==='.chapter-three')tl.to(art,{rotationY:22,rotationZ:-2,ease:'none'},.35).to(art,{rotationY:-10,rotationZ:3,ease:'none'},.78);
-   });
- });
- mm.add('(max-width: 760px)',()=>{
-   gsap.to('#heroArt',{yPercent:-23,xPercent:8,scale:1.2,rotation:5,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:2}});
-   document.querySelectorAll('.chapter').forEach((section,i)=>{
-     const art=section.querySelector('.statue-scene,.forge-scene,.screen-scene,.final-art');
-     const copy=section.querySelector('.chapter-inner');
-     if(art)gsap.fromTo(art,{x:'16vw',y:'12vh',scale:.78,rotation:i%2? -8:8},{x:'-5vw',y:'-5vh',scale:1.12,rotation:i%2?5:-5,ease:'none',scrollTrigger:{trigger:section,start:'top bottom',end:'bottom top',scrub:2.2}});
-     gsap.fromTo(copy,{y:65,opacity:0},{y:-18,opacity:1,ease:'none',scrollTrigger:{trigger:section,start:'top 72%',end:'center 38%',scrub:1.8}});
-   });
- });
- document.querySelectorAll('.nav a[href^="#"],.hero a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const target=document.querySelector(a.getAttribute('href'));if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});}}));
-})();
+
+<script type="module">
+import * as PIXI from 'https://cdn.jsdelivr.net/npm/pixi.js@8.17.1/+esm';
+import Lenis from 'https://cdn.jsdelivr.net/npm/lenis@1.3.11/+esm';
+import { getProject } from 'https://cdn.jsdelivr.net/npm/@theatre/core@0.7.2/dist/core.esm.js';
+
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const intro = document.getElementById('intro');
+const enter = document.getElementById('enter');
+enter?.addEventListener('click', () => {
+  intro.classList.add('open');
+  document.body.classList.remove('locked');
+  setTimeout(() => intro.remove(), 1450);
+});
+
+const lenis = reduceMotion ? null : new Lenis({
+  duration: 1.18,
+  smoothWheel: true,
+  smoothTouch: false,
+  wheelMultiplier: .82,
+  touchMultiplier: 1,
+  syncTouch: false
+});
+if (lenis) {
+  const raf = (time) => { lenis.raf(time); requestAnimationFrame(raf); };
+  requestAnimationFrame(raf);
+  document.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener('click', e => {
+    const target = document.querySelector(link.getAttribute('href'));
+    if (!target) return;
+    e.preventDefault();
+    lenis.scrollTo(target, { offset: 0, duration: 1.35 });
+  }));
+}
+
+// Theatre is the camera-control layer: scroll values are fed into named, inspectable scene objects.
+const project = getProject('NETHER+ / Abyssal Journey');
+const sheet = project.sheet('Scroll Camera');
+const camera = sheet.object('Master Camera', {
+  x: 0, y: 0, zoom: 1, roll: 0, depth: 0
+});
+
+const scenes = [
+  { el: document.querySelector('#heroArt'), image: './file_00000000d3708211b5c9645a8174cb7d.png', kind:'hero', speed: .48 },
+  { el: document.querySelector('.statue-scene'), image: './file_000000006858821197a536e8c57b0d10.png', kind:'temple', speed: .62 },
+  { el: document.querySelector('.forge-scene'), image: './file_000000002f708211b5c9645a8174cb7d.png', kind:'oracle', speed: .7 },
+  { el: document.querySelector('.final-art'), image: './file_00000000d3708211b5c9645a8174cb7d.png', kind:'final', speed: .55 }
+].filter(s => s.el);
+
+const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
+const smooth = (a,b,v) => { const t=clamp((v-a)/(b-a),0,1); return t*t*(3-2*t); };
+const textureFromGradient = (w,h,stops) => {
+  const c=document.createElement('canvas'); c.width=w; c.height=h;
+  const ctx=c.getContext('2d'); const g=ctx.createRadialGradient(w*.5,h*.5,0,w*.5,h*.5,w*.5);
+  stops.forEach(([p,col])=>g.addColorStop(p,col));
+  ctx.fillStyle=g;ctx.fillRect(0,0,w,h);return PIXI.Texture.from(c);
+};
+
+async function buildScene(scene,index) {
+  const host=scene.el;
+  const stage=document.createElement('div'); stage.className='scene-stage'; host.prepend(stage);
+  const app=new PIXI.Application();
+  await app.init({
+    resizeTo:host, backgroundAlpha:0, antialias:true, autoDensity:true,
+    resolution:Math.min(window.devicePixelRatio||1,1.5),
+    preference:'webgl', powerPreference:'low-power',
+    hello:false, clearBeforeRender:true
+  });
+  stage.appendChild(app.canvas);
+  const root=new PIXI.Container(); app.stage.addChild(root);
+  const w=()=>Math.max(1,host.clientWidth), h=()=>Math.max(1,host.clientHeight);
+  const atmosphere=new PIXI.Sprite(textureFromGradient(900,900,[
+    [0,scene.kind==='temple'?'rgba(177,225,220,.42)':'rgba(91,190,198,.32)'],
+    [.42,'rgba(36,112,137,.12)'],[1,'rgba(5,20,34,0)']
+  ]));
+  atmosphere.anchor.set(.5); atmosphere.position.set(w()*.64,h()*.47);
+  atmosphere.width=w()*1.2; atmosphere.height=h()*1.45; root.addChild(atmosphere);
+
+  const distant=new PIXI.Container(); root.addChild(distant);
+  // Monumental silhouettes give the flat source artwork a real foreground/background stage.
+  for(let n=0;n<5;n++){
+    const pillar=new PIXI.Graphics();
+    const pw=w()*(.035+(n%2)*.018), ph=h()*(.5+(n%3)*.12);
+    const px=w()*(.04+n*.225), py=h()*(.25-(n%2)*.07);
+    pillar.roundRect(0,0,pw,ph,pw*.18).fill({color:scene.kind==='temple'?0x183f50:0x09283b,alpha:.17+(n%3)*.035});
+    pillar.rect(pw*.12,0,pw*.12,ph).fill({color:0xb9e3d8,alpha:.12});
+    pillar.position.set(px,py); distant.addChild(pillar);
+  }
+
+  const glow=new PIXI.Sprite(textureFromGradient(700,700,[
+    [0,'rgba(194,245,235,.38)'],[.22,'rgba(85,191,198,.18)'],[1,'rgba(0,0,0,0)']
+  ]));
+  glow.anchor.set(.5); glow.position.set(w()*.68,h()*.52); glow.width=w()*.8;glow.height=h()*1.15;root.addChild(glow);
+
+  const tex=await PIXI.Assets.load(scene.image);
+  const character=new PIXI.Sprite(tex);
+  character.anchor.set(.5);
+  character.position.set(w()*.59,h()*.53);
+  const fit=()=>{const scale=Math.min(w()*1.06/tex.width,h()*1.18/tex.height);character.scale.set(scale);};
+  fit();root.addChild(character);
+
+  const echo=new PIXI.Sprite(tex);
+  echo.anchor.set(.5); echo.position.set(w()*.59+18,h()*.53+8);
+  echo.tint=0x77c6cb;echo.alpha=.11;echo.blendMode='add';echo.scale.copyFrom(character.scale);root.addChildAt(echo,root.getChildIndex(character));
+
+  const foreground=new PIXI.Container();root.addChild(foreground);
+  for(let n=0;n<3;n++){
+    const arch=new PIXI.Graphics();
+    const x=w()*(n===0?-.02:n===1?.91:.47), width=w()*(n===1?.09:.045), height=h()*(.28+(n%2)*.1);
+    arch.moveTo(x,h()).lineTo(x,h()-height).lineTo(x+width,h()-height*.94).lineTo(x+width*1.4,h()).closePath()
+      .fill({color:0x031522,alpha:n===1?.34:.2});
+    foreground.addChild(arch);
+  }
+
+  const particles=[];
+  for(let n=0;n<42;n++){
+    const p=new PIXI.Graphics().circle(0,0,1.1+(n%4)*.48).fill({color:n%5===0?0xe0fff0:0x9bdde0,alpha:.28+(n%4)*.08});
+    p.x=Math.random()*w();p.y=Math.random()*h();p.baseX=p.x;p.baseY=p.y;p.phase=Math.random()*Math.PI*2;p.drift=.35+Math.random()*.8;
+    foreground.addChild(p);particles.push(p);
+  }
+  const state={progress:0,mouseX:0,mouseY:0};
+  const updateSize=()=>{atmosphere.position.set(w()*.65,h()*.48);atmosphere.width=w()*1.2;atmosphere.height=h()*1.45;glow.position.set(w()*.68,h()*.52);glow.width=w()*.8;glow.height=h()*1.15;character.position.set(w()*.59,h()*.53);fit();echo.position.set(character.x+18,character.y+8);echo.scale.copyFrom(character.scale);};
+  const onResize=()=>updateSize();window.addEventListener('resize',onResize,{passive:true});
+  app.ticker.add(t=>{
+    const time=app.ticker.lastTime*.00025;
+    const p=state.progress;
+    root.x=(p-.5)*-w()*.12+state.mouseX*14;
+    root.y=Math.sin(time+index)*h()*.012+state.mouseY*9;
+    root.scale.set(1.04+p*.11);
+    root.rotation=Math.sin(time*.7+index)*.006+(p-.5)*.025;
+    character.x=w()*(.59+(p-.5)*.11)+state.mouseX*22;
+    character.y=h()*(.53+Math.sin(time+index)*.012)+state.mouseY*12;
+    character.rotation=Math.sin(time*.8+index)*.012;
+    echo.x=character.x+17;echo.y=character.y+8;
+    atmosphere.rotation=-time*.035;
+    glow.alpha=.75+Math.sin(time*1.4)*.13;
+    particles.forEach((q,n)=>{q.y-=q.drift*t.deltaTime*.42;q.x+=Math.sin(time+q.phase)*.16*t.deltaTime;if(q.y<-8){q.y=h()+8;q.x=Math.random()*w();}});
+    distant.x=-p*w()*.055;
+    foreground.x=p*w()*.04;
+  });
+  return { ...scene, app, stage, state, host, index };
+}
+
+const built=[];
+try {
+  await project.ready;
+  for(let i=0;i<scenes.length;i++) built.push(await buildScene(scenes[i],i));
+  camera.onValuesChange(v=>{
+    built.forEach((s,i)=>{
+      s.state.progress=clamp(v.depth,0,1);
+      s.state.mouseX=v.x;s.state.mouseY=v.y;
+    });
+  });
+} catch(err) {
+  console.warn('Nether+ cinematic renderer fallback:',err);
+  document.querySelectorAll('.scene-character').forEach(img=>img.style.opacity='1');
+}
+
+let lastY=window.scrollY;
+function updateCamera(){
+  const y=window.scrollY;
+  const hero=document.querySelector('.hero');
+  const heroRect=hero.getBoundingClientRect();
+  const heroP=clamp(-heroRect.top/Math.max(1,hero.offsetHeight),0,1);
+  const active=built.find(s=>{const r=s.host.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight;});
+  let p=0;
+  if(active){const r=active.host.getBoundingClientRect();p=clamp((innerHeight-r.top)/(innerHeight+r.height*.42),0,1);}
+  const x=(innerWidth*.5-(window.innerWidth*.5))/Math.max(1,innerWidth);
+  camera.initialValue={x:Math.sin(y*.0007)*.12,y:Math.cos(y*.0005)*.08,zoom:1+heroP*.12,roll:0,depth:active? smooth(0,1,p):heroP};
+  built.forEach(s=>{
+    const rect=s.host.getBoundingClientRect();
+    const visible=rect.bottom>0&&rect.top<innerHeight;
+    s.state.progress=visible?clamp((innerHeight-rect.top)/(innerHeight+rect.height*.25),0,1):0;
+  });
+  lastY=y;
+}
+window.addEventListener('scroll',updateCamera,{passive:true});
+window.addEventListener('resize',updateCamera,{passive:true});
+updateCamera();
+document.addEventListener('visibilitychange',()=>{built.forEach(s=>{if(document.hidden)s.app.stop();else s.app.start();});});
+if(reduceMotion) built.forEach(s=>s.app.ticker.stop());
 </script>
+
 </body></html>
