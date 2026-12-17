@@ -1,14 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
-<title id="title">Nether+ icon</title><desc id="desc">A clean rounded N monogram with a small plus on a deep navy background.</desc>
+<title id="title">Nether+ app icon</title>
+<desc id="desc">A bold cinematic ribbon N in ember coral with a small star flare on a midnight background.</desc>
 <defs>
-  <linearGradient id="bg" x1="64" y1="28" x2="448" y2="492" gradientUnits="userSpaceOnUse"><stop stop-color="#173b50"/><stop offset=".56" stop-color="#0b2639"/><stop offset="1" stop-color="#061725"/></linearGradient>
-  <linearGradient id="mark" x1="154" y1="140" x2="368" y2="378" gradientUnits="userSpaceOnUse"><stop stop-color="#ffffff"/><stop offset=".55" stop-color="#d8efeb"/><stop offset="1" stop-color="#91c9c7"/></linearGradient>
-  <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 255 -255 0 256 190)" gradientUnits="userSpaceOnUse"><stop stop-color="#6db4b5" stop-opacity=".22"/><stop offset="1" stop-color="#6db4b5" stop-opacity="0"/></radialGradient>
+ <linearGradient id="bg" x1="64" y1="32" x2="448" y2="480" gradientUnits="userSpaceOnUse"><stop stop-color="#20202C"/><stop offset=".58" stop-color="#11121C"/><stop offset="1" stop-color="#090B12"/></linearGradient>
+ <radialGradient id="halo" cx="0" cy="0" r="1" gradientTransform="matrix(0 270 -270 0 270 220)" gradientUnits="userSpaceOnUse"><stop stop-color="#FF4354" stop-opacity=".24"/><stop offset="1" stop-color="#FF4354" stop-opacity="0"/></radialGradient>
+ <linearGradient id="ribbon" x1="135" y1="116" x2="375" y2="394" gradientUnits="userSpaceOnUse"><stop stop-color="#FF9A78"/><stop offset=".38" stop-color="#FF4B58"/><stop offset="1" stop-color="#D91F3D"/></linearGradient>
+ <linearGradient id="edge" x1="155" y1="130" x2="344" y2="365" gradientUnits="userSpaceOnUse"><stop stop-color="#FFE0C9" stop-opacity=".65"/><stop offset="1" stop-color="#FF6570" stop-opacity="0"/></linearGradient>
 </defs>
 <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-<rect width="512" height="512" rx="112" fill="url(#glow)"/>
-<path d="M166 350V162L346 350V162" fill="none" stroke="#4b9aa3" stroke-opacity=".22" stroke-width="52" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M166 350V162L346 350V162" fill="none" stroke="url(#mark)" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M368 124V174M343 149H393" fill="none" stroke="#d8f1eb" stroke-width="13" stroke-linecap="round"/>
-<circle cx="384" cy="113" r="5" fill="#e7fff8" opacity=".8"/>
+<rect width="512" height="512" rx="112" fill="url(#halo)"/>
+<path d="M104 372C166 427 282 448 377 393" fill="none" stroke="#FF5965" stroke-opacity=".13" stroke-width="2"/>
+<path d="M130 347V164C130 150 141 139 155 139H174L340 323V164C340 150 351 139 365 139H377C391 139 402 150 402 164V347C402 361 391 372 377 372H356L192 188V347C192 361 181 372 167 372H155C141 372 130 361 130 347Z" fill="url(#ribbon)"/>
+<path d="M155 159H165L357 352" fill="none" stroke="url(#edge)" stroke-width="8" stroke-linecap="round" opacity=".72"/>
+<path d="M390 92L400 121L429 131L400 141L390 170L380 141L351 131L380 121Z" fill="#FFE1C9"/>
+<circle cx="390" cy="131" r="5" fill="#FFFFFF"/>
+<circle cx="112" cy="112" r="4" fill="#FF9A78" opacity=".7"/>
 </svg>
