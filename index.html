@@ -31,10 +31,10 @@ button{font:inherit}
 .nav-right a:hover{opacity:1}
 .nav-cta,.primary{display:inline-flex;align-items:center;justify-content:center;gap:11px;border:0;border-radius:8px;background:#f4f6f6;color:#101923;padding:13px 19px;font-weight:800;font-size:13px;transition:transform .2s,background .2s}
 .nav-cta:hover,.primary:hover{transform:translateY(-2px);background:#fff}
-.hero{position:relative;min-height:720px;height:min(94svh,920px);display:flex;align-items:center;isolation:isolate;overflow:hidden;background:#101d2a}
+.hero{position:relative;min-height:760px;height:100svh;max-height:980px;display:flex;align-items:center;isolation:isolate;overflow:hidden;background:#101d2a}
 .hero-art{position:absolute;inset:0;z-index:-2}
-.hero-art img{width:100%;height:100%;object-fit:cover;object-position:65% 40%;opacity:.72}
-.hero-art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#080d14 0%,#080d14e8 30%,#080d1480 58%,#080d1433 100%),linear-gradient(0deg,#080d14 0%,transparent 44%,#080d1466 100%)}
+.hero-art img{width:100%;height:100%;object-fit:cover;object-position:center 38%;opacity:.82}
+.hero-art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#080d14 0%,#080d14d9 24%,#080d1470 56%,#080d1420 100%),linear-gradient(0deg,#080d14 0%,transparent 38%,#080d1480 100%)}
 .hero-content{padding-top:70px;max-width:620px}
 .kicker{display:inline-flex;align-items:center;gap:9px;color:#c6d9d8;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
 .kicker:before{content:"";width:20px;height:2px;border-radius:9px;background:var(--accent)}
@@ -46,19 +46,6 @@ button{font:inherit}
 .secondary:hover{color:var(--accent)}
 .primary .arrow,.secondary .arrow{font-size:18px;line-height:12px}
 .hero-note{margin-top:28px;color:#9ba6b1;font-size:11px;letter-spacing:.4px}
-.section{padding:68px 0}
-.section-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:24px}
-.section-heading h2{margin:0;font-size:clamp(25px,3vw,34px);letter-spacing:-1.1px;font-weight:900}
-.section-heading p{margin:0;color:var(--muted);font-size:13px}
-.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
-.feature{position:relative;min-height:310px;border-radius:12px;overflow:hidden;background:#111c29;border:1px solid #ffffff10}
-.feature img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
-.feature:hover img{transform:scale(1.045)}
-.feature:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#050a11ed 0%,#050a1166 46%,transparent 100%)}
-.feature-copy{position:absolute;z-index:1;left:22px;right:22px;bottom:22px}
-.feature-copy small{font-size:10px;letter-spacing:1.5px;color:#c1d8d3;font-weight:800}
-.feature-copy h3{margin:9px 0 7px;font-size:23px;letter-spacing:-.7px}
-.feature-copy p{margin:0;color:#c0c8cf;font-size:13px;line-height:1.55;max-width:310px}
 .app-section{padding:85px 0;background:linear-gradient(115deg,#111d29,#0a111a 70%)}
 .app-layout{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:60px}
 .app-copy h2{font-size:clamp(38px,5vw,62px);letter-spacing:-2.8px;line-height:1.02;margin:18px 0}
@@ -92,16 +79,13 @@ button{font:inherit}
  .wrap{width:min(calc(100% - 36px),var(--max))}
  .site-header{height:70px}.brand{font-size:22px}.brand-mark{width:32px;height:32px}
  .nav-right{gap:13px}.nav-right>a:not(.nav-cta){display:none}.nav-cta{padding:10px 13px;font-size:11px}
- .hero{height:820px;min-height:690px;max-height:94svh;align-items:flex-end}
+ .hero{height:100svh;min-height:720px;max-height:900px;align-items:flex-end}
  .hero-art img{object-position:61% center;opacity:.63}
  .hero-art:after{background:linear-gradient(0deg,#080d14 0%,#080d14dd 30%,#080d1466 75%,#080d1444 100%),linear-gradient(90deg,#080d1477,transparent)}
  .hero-content{padding:0 0 90px}
  .hero h1{font-size:clamp(52px,15vw,76px);letter-spacing:-3px;margin:18px 0}
  .hero-copy{font-size:14px;max-width:360px}
  .hero-actions{gap:14px;flex-wrap:wrap}.primary{padding:13px 15px}
- .section{padding:48px 0}.section-heading{display:block}.section-heading p{margin-top:8px}
- .feature-grid{grid-template-columns:1fr;gap:13px}
- .feature{min-height:280px}.feature-copy{left:18px;bottom:18px}
  .app-section{padding:60px 0}.app-layout{grid-template-columns:1fr;gap:20px}.app-copy h2{font-size:44px}
  .device-wrap{min-height:390px}.device{width:205px}
  .download{padding:52px 0}.download-panel{padding:26px 22px;display:block}.download-panel .primary{margin-top:23px}
@@ -128,19 +112,13 @@ button{font:inherit}
 <body>
 <header class="site-header"><div class="wrap nav">
 <a class="brand" href="#top" aria-label="Nether+ home"><img class="brand-mark" src="./nether-plus-icon.svg" alt=""><span class="brand-name">Nether<span class="plus">+</span></span></a>
-<nav class="nav-right" aria-label="Main navigation"><a href="#explore">Explore</a><a href="#app">The app</a><a class="nav-cta" href="#download">Get Nether+ <span>↗</span></a></nav>
+<nav class="nav-right" aria-label="Main navigation"><a href="#app">Experience</a><a href="#app">The app</a><a class="nav-cta" href="#download">Get Nether+ <span>↗</span></a></nav>
 </div></header>
 <main id="top">
 <section class="hero">
 <div class="hero-art"><img src="./file_00000000d3708211b5c9645a8174cb7d.png" alt="" fetchpriority="high"></div>
-<div class="wrap"><div class="hero-content"><div class="kicker">A better place for stories</div><h1>Find your next<br><span>favorite story.</span></h1><p class="hero-copy">Film, serial, dan anime dalam satu tempat. Temukan sesuatu yang baru, lalu nikmati ceritanya dengan cara yang lebih nyaman.</p><div class="hero-actions"><a class="primary" href="#download">Download Nether+ <span class="arrow">↗</span></a><a class="secondary" href="#explore">Explore the experience <span class="arrow">→</span></a></div><div class="hero-note">Made for the love of stories · Android</div></div></div>
+<div class="wrap"><div class="hero-content"><div class="kicker">A better place for stories</div><h1>Find your next<br><span>favorite story.</span></h1><p class="hero-copy">Film, serial, dan anime dalam satu tempat. Temukan sesuatu yang baru, lalu nikmati ceritanya dengan cara yang lebih nyaman.</p><div class="hero-actions"><a class="primary" href="#download">Download Nether+ <span class="arrow">↗</span></a><a class="secondary" href="#explore">Discover the experience <span class="arrow">→</span></a></div><div class="hero-note">Made for the love of stories · Android</div></div></div>
 </section>
-<section class="section" id="explore"><div class="wrap"><div class="section-heading"><h2>More to discover.</h2><p>One home for every kind of story.</p></div>
-<div class="feature-grid">
-<article class="feature"><img src="./file_000000006858821197a536e8c57b0d10.png" alt="" loading="lazy"><div class="feature-copy"><small>01 / DISCOVER</small><h3>Find something new.</h3><p>Jelajahi film, serial, dan anime yang ingin kamu tonton.</p></div></article>
-<article class="feature"><img src="./file_000000002f708211a182beaec42a0965.png" alt="" loading="lazy"><div class="feature-copy"><small>02 / YOUR SPACE</small><h3>Made to feel simple.</h3><p>Pengalaman yang rapi, mudah dipahami, dan nyaman digunakan.</p></div></article>
-<article class="feature"><img src="./file_00000000d3708211b5c9645a8174cb7d.png" alt="" loading="lazy"><div class="feature-copy"><small>03 / KEEP WATCHING</small><h3>Your stories, together.</h3><p>Kembali ke cerita favoritmu tanpa kehilangan arah.</p></div></article>
-</div></div></section>
 <section class="app-section" id="app"><div class="wrap app-layout"><div class="app-copy"><div class="kicker">The Nether+ experience</div><h2>Everything you love.<br>In one place.</h2><p>Dirancang supaya kamu bisa fokus menemukan tontonan berikutnya. Navigasi yang jelas, tampilan yang bersih, dan identitas Nether+ yang konsisten.</p><div class="app-points"><span><i></i> Clean and simple navigation</span><span><i></i> Discover films, series and anime</span><span><i></i> Built for Android</span></div></div>
 <div class="device-wrap"><div class="device"><div class="device-top"><img src="./nether-plus-icon.svg" alt="">Nether+</div><div class="device-banner"><img src="./file_000000006858821197a536e8c57b0d10.png" alt=""></div><div class="device-label">CONTINUE EXPLORING</div><div class="device-row"><i class="device-poster"></i><i class="device-poster"></i><i class="device-poster"></i></div><div class="device-label">PICK UP WHERE YOU LEFT</div><div class="device-row"><i class="device-poster"></i><i class="device-poster"></i><i class="device-poster"></i></div><div class="device-tabs"><i></i><i></i><i></i><i></i></div></div></div>
 </div></section>
