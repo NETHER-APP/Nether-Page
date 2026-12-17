@@ -64,6 +64,14 @@ button{font:inherit}
 .device-wrap{display:flex;justify-content:center;align-items:center;min-height:470px}
 .device{width:230px;aspect-ratio:.49;border:7px solid #303943;border-radius:34px;background:#0a1420;padding:13px 11px;box-shadow:0 28px 90px #0009,0 0 0 1px #ffffff26;position:relative;overflow:hidden}
 .device:before{content:"";position:absolute;top:7px;left:50%;transform:translateX(-50%);width:74px;height:17px;background:#03070c;border-radius:20px;z-index:2}
+
+/* Authentic in-app screenshot */
+.device{width:min(100%,276px);aspect-ratio:690 / 1536;height:auto;padding:0;border:6px solid #303943;border-radius:36px;background:#0a1420;box-shadow:0 28px 90px #0009,0 0 0 1px #ffffff26;position:relative;overflow:hidden}
+.device:before{display:none}
+.device-screenshot{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:29px}
+.device-wrap{min-height:0;padding:10px 0}
+@media(max-width:760px){.device{width:min(72vw,260px);border-width:5px;border-radius:32px}.device-screenshot{border-radius:26px}.device-wrap{min-height:0;padding:16px 0 4px}}
+
 .device-top{display:flex;align-items:center;gap:6px;padding:15px 2px 13px;font-family:"Arial Rounded MT Bold","Trebuchet MS",Arial,sans-serif;font-size:14px;font-weight:900;letter-spacing:-.45px}
 .device-top img{width:19px;height:19px;border-radius:5px}
 .device-banner{height:160px;border-radius:10px;overflow:hidden;position:relative;background:#172e40}
@@ -145,7 +153,7 @@ button{font:inherit}
 <div class="wrap"><div class="hero-content"><div class="kicker">A better place for stories</div><h1>Find your next<br><span>favorite story.</span></h1><div class="hand-note">the good stuff starts here <span class="doodle-arrow">↗</span></div><p class="hero-copy">Film, serial, dan anime dalam satu tempat. Temukan sesuatu yang baru, lalu nikmati ceritanya dengan cara yang lebih nyaman.</p><div class="hero-actions"><a class="primary" href="#download">Download Nether+ <span class="arrow">↗</span></a><a class="secondary" href="#app">Discover the experience <span class="arrow">→</span></a></div><div class="hero-note">Made for the love of stories · Android</div></div></div>
 </section>
 <section class="app-section" id="app"><div class="wrap app-layout"><div class="app-copy"><div class="kicker">The Nether+ experience</div><h2>Everything you love.<br><em>In one place.</em></h2><p>Dirancang supaya kamu bisa fokus menemukan tontonan berikutnya. Navigasi yang jelas, tampilan yang bersih, dan identitas Nether+ yang konsisten.</p><div class="app-points"><span><i></i> Clean and simple navigation</span><span><i></i> Discover films, series and anime</span><span><i></i> Built for Android</span></div></div>
-<div class="device-wrap"><div class="device"><div class="device-top"><img src="./nether-plus-icon.svg" alt="">Nether+</div><div class="device-banner"><img src="./file_000000006858821197a536e8c57b0d10.png" alt=""></div><div class="device-label">CONTINUE EXPLORING</div><div class="device-row"><i class="device-poster"></i><i class="device-poster"></i><i class="device-poster"></i></div><div class="device-label">PICK UP WHERE YOU LEFT</div><div class="device-row"><i class="device-poster"></i><i class="device-poster"></i><i class="device-poster"></i></div><div class="device-tabs"><i></i><i></i><i></i><i></i></div></div></div>
+<div class="device-wrap"><div class="device"><img class="device-screenshot" src="./Screenshot_2026-12-17-16-13-54-825_com.netherplus.app.jpg" alt="Tampilan asli aplikasi Nether+ di Android" loading="lazy"></div></div>
 </div></section>
 <section class="download" id="download"><div class="wrap"><div class="download-panel"><div><div class="kicker">Your next chapter starts here</div><h2>Ready for Nether+?</h2><p>Unduh aplikasi Nether+ dan mulai temukan cerita berikutnya.</p></div><a class="primary" href="https://github.com/NETHER-APP/Nether/releases/latest" target="_blank" rel="noopener">Download APK <span class="arrow">↗</span></a></div></div></section>
 </main>
