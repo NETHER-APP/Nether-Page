@@ -139,13 +139,28 @@ button{font:inherit}
 .faq-answer p{margin:0}
 @media(max-width:760px){.faq-section{padding:55px 0 60px}.faq-head{display:block}.faq-head p{margin-top:14px}.faq-list{grid-template-columns:1fr;gap:9px}.faq-item summary{padding:16px;font-size:13px}.faq-answer{padding:0 16px 16px}}
 
+
+/* Release management */
+.releases{padding:0 0 76px;background:#0c202b}
+.release-headline{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:25px}
+.release-headline h2{font-size:clamp(34px,5vw,54px);letter-spacing:-2px;line-height:1;margin:12px 0 0}
+.release-headline p{max-width:360px;color:var(--muted);font-size:13px;line-height:1.7;margin:0}
+.release-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.public-release{border:1px solid var(--line);background:#102b38;border-radius:13px;padding:20px;min-width:0}
+.public-release .version{color:var(--accent);font-size:10px;font-weight:850;letter-spacing:1.2px;text-transform:uppercase}
+.public-release h3{font-size:18px;line-height:1.25;overflow-wrap:anywhere;margin:9px 0}
+.public-release p{color:#aeb9c4;font-size:13px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0 16px}
+.public-release a{display:inline-flex;background:var(--accent);color:#102027;text-decoration:none;font-size:12px;font-weight:850;padding:10px 13px;border-radius:8px}
+.release-empty{padding:25px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:760px){.releases{padding:0 0 55px}.release-headline{display:block}.release-headline p{margin-top:13px}.release-grid{grid-template-columns:1fr}}
+
 </style>
 <!-- Shared Nether+ master icon: ./nether-plus-icon.svg -->
 </head>
 <body>
 <header class="site-header"><div class="wrap nav">
 <a class="brand" href="#top" aria-label="Nether+ home"><img class="brand-mark" src="./nether-plus-icon.svg" alt=""><span class="brand-name">Nether<span class="plus">+</span></span></a>
-<nav class="nav-right" aria-label="Main navigation"><a href="#app">Experience</a><a href="#app">The app</a><a class="nav-cta" href="#download">Get Nether+ <span>↗</span></a></nav>
+<nav class="nav-right" aria-label="Main navigation"><a href="#app">Experience</a><a href="#app">The app</a><a href="#releases">Releases</a><a class="nav-cta" href="#download">Get Nether+ <span>↗</span></a></nav>
 </div></header>
 <main id="top">
 <section class="hero">
@@ -155,7 +170,15 @@ button{font:inherit}
 <section class="app-section" id="app"><div class="wrap app-layout"><div class="app-copy"><div class="kicker">The Nether+ experience</div><h2>Everything you love.<br><em>In one place.</em></h2><p>Dirancang supaya kamu bisa fokus menemukan tontonan berikutnya. Navigasi yang jelas, tampilan yang bersih, dan identitas Nether+ yang konsisten.</p><div class="app-points"><span><i></i> Clean and simple navigation</span><span><i></i> Discover films, series and anime</span><span><i></i> Built for Android</span></div></div>
 <div class="device-wrap"><div class="device"><img class="device-screenshot" src="./Screenshot_2026-12-17-16-13-54-825_com.netherplus.app.jpg" alt="Tampilan asli aplikasi Nether+ di Android" loading="lazy"></div></div>
 </div></section>
-<section class="download" id="download"><div class="wrap"><div class="download-panel"><div><div class="kicker">Your next chapter starts here</div><h2>Ready for Nether+?</h2><p>Unduh aplikasi Nether+ dan mulai temukan cerita berikutnya.</p></div><a class="primary" href="#app-info">Cek Pembaruan <span class="arrow">↗</span></a></div></div></section>
+<section class="download" id="download"><div class="wrap"><div class="download-panel"><div><div class="kicker">Your next chapter starts here</div><h2>Ready for Nether+?</h2><p>Unduh aplikasi Nether+ dan mulai temukan cerita berikutnya.</p></div><a class="primary" href="#releases">Cek Pembaruan <span class="arrow">↗</span></a></div></div></section>
+
+<section class="releases" id="releases" aria-labelledby="releases-title">
+<div class="wrap">
+<div class="release-headline"><div><div class="kicker">Official release channel</div><h2 id="releases-title">Latest releases.</h2></div><p>Versi terbaru Nether+ dan riwayat pembaruan resmi tersedia di sini.</p></div>
+<div class="release-grid" id="publicReleaseList"><div class="release-empty">Memuat daftar rilis...</div></div>
+</div>
+</section>
+
 </main>
 
 <section class="app-meta" id="app-info" aria-labelledby="app-info-title">
@@ -201,5 +224,5 @@ button{font:inherit}
 </div></div>
 </section>
 
-<footer class="footer"><div class="wrap footer-inner"><span>© 2026 <strong>Nether+</strong></span><span>Made for the love of stories</span></div></footer>
+<footer class="footer"><div class="wrap footer-inner"><span>© 2026 <strong>Nether+</strong></span><span>Made for the love of stories</span><a href="https://netherplus-releases.kallxbussines.workers.dev/admin" style="color:inherit;text-decoration:none">Admin ↗</a></div></footer>
 </body></html>
