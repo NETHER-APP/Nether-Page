@@ -225,4 +225,27 @@ button{font:inherit}
 </section>
 
 <footer class="footer"><div class="wrap footer-inner"><span>© 2026 <strong>Nether+</strong></span><span>Made for the love of stories</span><a href="https://netherplus-releases.kallxbussines.workers.dev/admin" style="color:inherit;text-decoration:none">Admin ↗</a></div></footer>
+<script>
+(async function(){
+ const root=document.getElementById("publicReleaseList");
+ const endpoint="https://netherplus-releases.kallxbussines.workers.dev/api/releases";
+ if(!root)return;
+ try{
+  const response=await fetch(endpoint,{headers:{Accept:"application/json"}});
+  if(!response.ok)throw new Error("Rilis belum dapat dimuat.");
+  const payload=await response.json();
+  const releases=payload.releases||[];
+  if(!releases.length){root.innerHTML='<div class="release-empty">Belum ada APK yang dipublikasikan. Silakan cek kembali nanti.</div>';return;}
+  root.innerHTML="";
+  releases.forEach(item=>{
+   const card=document.createElement("article");card.className="public-release";
+   const version=document.createElement("div");version.className="version";version.textContent="VERSION "+item.version+" · CODE "+item.version_code;
+   const title=document.createElement("h3");title.textContent=item.title;
+   const changes=document.createElement("p");changes.textContent=item.changelog||"Pembaruan Nether+.";
+   const link=document.createElement("a");link.href=item.download_url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Download APK ↗";
+   card.append(version,title,changes,link);root.append(card);
+  });
+ }catch(error){root.innerHTML='<div class="release-empty">Daftar rilis sedang tidak tersedia. Coba muat ulang halaman.</div>';}
+})();
+</script>
 </body></html>
